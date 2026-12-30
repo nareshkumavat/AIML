@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HireMe AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f4f5f7;--card:#fff;--line:#e3e5ea;--text:#171a21;--muted:#636a78;--accent:#4f46e5;--soft:#eef0ff;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0f14;--card:#161922;--line:#272c38;--text:#e8eaf0;--muted:#98a0b0;--accent:#818cf8;--soft:#1f2338;--on:#0d0f14}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);height:100vh;height:100dvh;display:flex;justify-content:center}
+.app{display:grid;grid-template-columns:260px 1fr;width:100%;max-width:1040px;gap:16px;padding:16px;min-height:0;grid-template-rows:minmax(0,1fr)}
+aside,main{background:var(--card);border:1px solid var(--line);border-radius:18px;min-height:0}
+aside{padding:24px;display:flex;flex-direction:column;gap:14px}
+.logo{width:56px;height:56px;border-radius:16px;background:var(--accent);color:var(--on);display:grid;place-items:center;font-size:24px;font-weight:700}
+h1{font-size:20px}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
+a,.ghost{font:500 13px Inter,sans-serif;color:var(--text);text-decoration:none;border:1px solid var(--line);background:none;border-radius:10px;padding:9px 12px;cursor:pointer;text-align:center}
+a:hover,.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.ghost{margin-top:auto}
+main{display:flex;flex-direction:column;overflow:hidden}
+#chat{flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:14px}
+.welcome{margin:auto;text-align:center;max-width:440px}
+.welcome h2{font-size:22px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+.chips button{font:500 13px Inter,sans-serif;background:var(--soft);color:var(--text);border:1px solid transparent;border-radius:20px;padding:9px 14px;cursor:pointer}
+.chips button:hover{border-color:var(--accent)}
+.msg{max-width:80%;padding:12px 16px;border-radius:16px;font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.user{align-self:flex-end;background:var(--accent);color:var(--on);border-bottom-right-radius:4px}
+.ai{align-self:flex-start;background:var(--soft);border-bottom-left-radius:4px}
+.typing::after{content:"Thinking…";color:var(--muted);animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+form{display:flex;gap:10px;align-items:flex-end;padding:14px;border-top:1px solid var(--line)}
+textarea{flex:1;resize:none;max-height:120px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font:14px/1.5 Inter,sans-serif}
+textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+#send{height:44px;padding:0 20px;border:0;border-radius:12px;background:var(--accent);color:var(--on);font:600 14px Inter,sans-serif;cursor:pointer}
+@media (max-width:720px){
+ .app{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);padding:8px;gap:8px}
+ aside{flex-direction:row;align-items:center;padding:10px}
+ .logo,aside p{display:none} h1{font-size:16px;margin-right:auto} .ghost{margin:0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="logo" id="initial"></div>
+    <h1>HireMe AI</h1>
+    <p class="muted" id="about"></p>
+    <a href="https://leetcode.com/u/nareshkumavat/" target="_blank" rel="noopener">LeetCode ↗</a>
+    <button class="ghost" id="reset" type="button">New chat</button>
+  </aside>
+  <main>
+    <div id="chat" aria-live="polite"></div>
+    <form id="form">
+      <textarea id="input" rows="1" aria-label="Your question" placeholder="Ask about skills, projects, availability…"></textarea>
+      <button id="send">Send</button>
+    </form>
+  </main>
+</div>
+<script>
+const API = "/chat";   // change this after deploying
+const NAME = "Naresh Kumavat";
+const QUESTIONS = ["What are your top skills?", "Tell me about your best project",
+  "What is your experience with LLMs?", "Why should we hire you?"];
+
+const $ = id => document.getElementById(id);
+const chat = $("chat"), input = $("input"), send = $("send"), form = $("form");
+let controller = null;
+
+$("initial").textContent = NAME[0];
+$("about").textContent = `An AI assistant that answers recruiters' questions about ${NAME}.`;
+
+function welcome() {
+  chat.innerHTML = `<div class="welcome"><h2></h2><p class="muted">Ask me anything, or start with one of these.</p><div class="chips"></div></div>`;
+  chat.querySelector("h2").textContent = `Hi, I'm ${NAME}'s AI assistant`;
+  for (const q of QUESTIONS) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = q;
+    b.onclick = () => ask(q);
+    chat.querySelector(".chips").append(b);
+  }
+}
+
+// textContent keeps model output safe; only **bold** is formatted
+function render(el, text) {
+  el.replaceChildren(...text.split(/\*\*(.+?)\*\*/g).map((part, i) => {
+    if (i % 2 === 0) return document.createTextNode(part);
+    const b = document.createElement("strong"); b.textContent = part; return b;
+  }));
+}
+
+function addMessage(role, text = "") {
+  chat.querySelector(".welcome")?.remove();
+  const el = document.createElement("div");
+  el.className = `msg ${role}`;
+  el.textContent = text;
+  chat.append(el);
+  chat.scrollTop = chat.scrollHeight;
+  return el;
+}
+
+async function ask(question) {
+  if (controller || !question.trim()) return;
+  addMessage("user", question);
+  const reply = addMessage("ai");
+  reply.classList.add("typing");
+  const current = controller = new AbortController();
+  send.textContent = "Stop";
+  let text = "";
+  try {
+    const res = await fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question }),
+      signal: current.signal
+    });
+    if (!res.ok) throw new Error(res.status);
+    const reader = res.body.getReader(), decoder = new TextDecoder();
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      text += decoder.decode(value, { stream: true });
+      reply.classList.remove("typing");
+      const nearBottom = chat.scrollHeight - chat.scrollTop - chat.clientHeight < 80;
+      render(reply, text);
+      if (nearBottom) chat.scrollTop = chat.scrollHeight;
+    }
+    if (!text) reply.textContent = "No answer received. Please try again.";
+  } catch (err) {
+    if (err.name !== "AbortError") reply.textContent = "Sorry, I couldn't get an answer. Please try again in a moment.";
+    else if (!text) reply.textContent = "Stopped.";
+    console.error(err);
+  }
+  reply.classList.remove("typing");
+  controller = null;
+  send.textContent = "Send";
+}
+
+form.onsubmit = e => {
+  e.preventDefault();
+  if (controller) return controller.abort();
+  const q = input.value.trim();
+  input.value = ""; input.style.height = "auto";
+  ask(q);
+};
+input.oninput = () => { input.style.height = "auto"; input.style.height = input.scrollHeight + 2 + "px"; };
+input.onkeydown = e => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!controller) form.requestSubmit(); }
+};
+$("reset").onclick = () => { controller?.abort(); welcome(); };
+welcome();
+</script>
+</body>
+</html>

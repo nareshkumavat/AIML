@@ -1,181 +1,121 @@
-import os
-from fastapi import FastAPI
-from fastapi.responses import StreamingResponse 
-from pathlib import Path
-from pypdf import PdfReader
-from groq import Groq
-from dotenv import load_dotenv
-import docx 
-from pydantic import BaseModel
 import json
+import os
+from functools import lru_cache
+from pathlib import Path
+
+from dotenv import load_dotenv
+from fastapi import FastAPI
+from fastapi.responses import StreamingResponse
+from fastapi.staticfiles import StaticFiles
+from groq import Groq
+from pydantic import BaseModel, Field
+from pypdf import PdfReader
 
 load_dotenv()
-myapi= os.getenv("GROQ_API_KEY")
-if not myapi:
-    raise ValueError("APi kaha h?")
-client= Groq(api_key=myapi)
+api_key = os.getenv("GROQ_API_KEY")
+if not api_key:
+    raise ValueError("GROQ_API_KEY is missing")
+client = Groq(api_key=api_key)
 
-model = "qwen/qwen3.8-27b"
+MODEL = "qwen/qwen3.8-27b"
+BASE_DIR = Path(__file__).resolve().parent
+FRONTEND_DIR = BASE_DIR.parent / "frontend"
 
 
-#SCHEMA -----------------------------------------------------------------------------------------
+# SCHEMA ----------------------------------------------------------------
 class Experience(BaseModel):
-    company: str |None =None
-    role: str |None=None
-    duration: int |None=None
-    description: str |None=None
-    skillsUsed: list[str] =[]
+    company: str | None = None
+    role: str | None = None
+    duration: str | None = None        # e.g. "3 months" or "2023 - 2027"
+    description: str | None = None
+    skillsUsed: list[str] = []
 
 
 class Resume(BaseModel):
-
-    name: str|None=None
-    email: str|None=None
-    phone: int|str |None=None
-
-    totalExperience: float|None=None
+    name: str | None = None
+    email: str | None = None
+    phone: str | None = None
+    totalExperience: float | None = None
     skills: list[str] = []
-    education:  list[Experience] =[]
-    projects: list[str]=[]
-    certifications: list[str]=[]
-
-
-resumeSchema= Resume.model_json_schema()
+    education: list[Experience] = []
+    projects: list[str] = []
+    certifications: list[str] = []
 
 
 class ChatRequest(BaseModel):
-    question:str
-
-def askCandidate(question:  str,resume: Resume):
-
-    sysPrompt = f"""
-        You are an AI assistant representing candidate.
-        Your task is to answer the question based on following details:
-        {resume.model_dump_json(indent=2)}
-        
-        Rules :
-        1. Answer only using the instructions
-        2. Never Hallucinate
-        3. If information is not sufficient/not available say, "I don't have enough information to answer this."
-        4. Be professional
-        5. Answer as if HR is interviwing this candidate
-        6. Be Honest
-
-    """
-    response = client.chat.completions.create(
-
-        model=model,
-        messages= [
-            {
-                "role":"system",
-                "content": sysPrompt
-            },
-            {
-                "role": "user",
-                "content": question
-            }
-
-            
-        ],stream=True
-    )
-
-    
-    for chunk in response:
-        if chunk.choices:
-            content= chunk.choices[0].delta.content
-            if content :
-                print(content,end="",flush=True)
-                yield content
+    question: str = Field(min_length=1, max_length=500)  # protects your API quota
 
 
+# PDF -------------------------------------------------------------------
+def read_pdf(path: Path) -> str:
+    return "\n".join(page.extract_text() or "" for page in PdfReader(path).pages)
 
-#PDF EXTRACTION --------------------------------------------------------------------------------------
-def readPDF(filepath:Path):
-    reader = PdfReader(filepath)
-    text= ""
-    for page in reader.pages:
-        pageText =page.extract_text()
-        if pageText:
-            text+= pageText+ "\n"
 
-    return text
+# Runs once, then the result is reused for every question
+@lru_cache(maxsize=1)
+def resume_context() -> str:
+    text = read_pdf(BASE_DIR / "resume.pdf")
+    system = f"""You are an expert resume parser. Extract information by meaning,
+not only by section headings. Return ONLY valid JSON matching this schema:
+{json.dumps(Resume.model_json_schema())}
+Do not invent information. Use null or an empty list when something is missing.
+"projects" must be a list of strings: project name plus a short description."""
+    try:
+        response = client.chat.completions.create(
+            model=MODEL,
+            messages=[{"role": "system", "content": system},
+                      {"role": "user", "content": text}],
+            response_format={"type": "json_object"},
+            reasoning_effort="none",
+        )
+        resume = Resume(**json.loads(response.choices[0].message.content))
+        return resume.model_dump_json(indent=2, exclude={"phone"})
+    except Exception as error:  # if parsing fails, use the plain resume text
+        print(f"Resume parsing failed: {error}")
+        resume_context.cache_clear()
+        return text
 
-#PDF PARSING -------------------------------------------------------------------------
-def parseResume(resume_text):
-    system_prompt = f"""
-        You are an expert resume parser.
-    
-        Extract information from the resume based on its meaning,
-        not only based on exact section headings.
-    
-        Different resumes may use different headings.
-    
-        For example:
-        - Experience
-        - Professional Experience
-        - Work History
-        - Employment
-        - Internships
-    
-        These may all contain relevant experience.
-    
-        Skills may also appear in the skills section, work experience,
-        internships or projects.
-    
-        Return ONLY valid JSON matching this schema:
-    
-        {resumeSchema}
-    
-        Important rules:
-    
-        1. Do not invent information.
-        2. If a value is not available, return null.
-        3. If a list has no information, return an empty list.
-        4. Include internships inside experiences.
-        5. Extract skills mentioned across the entire resume.
-        """
-    user_prompt = f"""
-        Parse the following resume:
-    
-        {resume_text}
-        """
-    message_system={
-            "role" : "system",
-            "content" : system_prompt
-        }
-    message_user={
-            "role" : "user",
-            "content" : user_prompt
-        }
-    messages=[message_system, message_user]
-    response_format={
-            "type": "json_object"
-        }
-    response=client.chat.completions.create(model=model, messages=messages, response_format=response_format)
-    raw_output = response.choices[0].message.content
-    data = json.loads(raw_output)
-    resume = Resume(**data)
-    return resume
 
+# CHAT ------------------------------------------------------------------
+def ask_candidate(question: str):
+    about_me = (BASE_DIR / "aboutme.txt").read_text(encoding="utf-8")
+    system = f"""You are an AI assistant representing Naresh Kumavat in an HR interview.
+
+RESUME:
+{resume_context()}
+
+MORE ABOUT NARESH:
+{about_me}
+
+Rules:
+1. Answer only from the information above. Never make things up.
+2. If it isn't there, say "I don't have enough information to answer this."
+3. Be professional, honest and brief.
+4. Do not share his phone number."""
+    try:
+        stream = client.chat.completions.create(
+            model=MODEL,
+            messages=[{"role": "system", "content": system},
+                      {"role": "user", "content": question}],
+            reasoning_effort="none",
+            stream=True,
+        )
+        for chunk in stream:
+            if chunk.choices and chunk.choices[0].delta.content:
+                yield chunk.choices[0].delta.content
+    except Exception as error:
+        print(f"Chat failed: {error}")
+        yield "Sorry, I can't answer right now. Please try again in a minute."
+
+
+# APP -------------------------------------------------------------------
 app = FastAPI()
-@app.get("/")
 
-def home():
-
-    resumeText = readPDF(Path("resume.pdf"))
-    resume= parseResume(resumeText)
-    print(resume.model_dump_json(indent=2))
-    return {
-        "message":"resume parsedd"
-    }
 
 @app.post("/chat")
-
 def chat(request: ChatRequest):
-    resumeText = readPDF(Path("resume.pdf"))
-    resume= parseResume(resumeText)
-    answer= askCandidate(request.question, resume)
-    return StreamingResponse(
-        askCandidate(request.question, resume),
-        media_type="text/plain"
-    )
+    return StreamingResponse(ask_candidate(request.question), media_type="text/plain")
+
+
+# Must stay LAST: serves frontend/index.html at "/"
+app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")

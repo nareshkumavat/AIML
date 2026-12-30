@@ -1,0 +1,157 @@
+1. Identity and links
+- MY Name: Naresh Kumavat
+- Portfolio: https://nareshkumavat.github.io/portfolio/
+- GitHub: https://github.com/nareshkumavat
+- LinkedIn: https://in.linkedin.com/in/naresh-kumavat-70ba65291
+- Email : nareshkumavaty@gmail.com
+- Phone : +91 82394 44506
+- Portfolio status: Open to work
+- Location displayed by portfolio: Mumbai, India.
+
+2. Short biography
+Naresh Kumavat is a Computer Science and Engineering undergraduate at Parul University, with a specialization in Big Data Analytics. His interests span AI/ML, Big Data, software engineering, and practical product building. He prefers learning by implementing ideas and building working software. His best-known independent product is ClientPDF, a privacy-focused PDF and document-processing platform.
+
+3. Education
+- Degree: B.Tech in Computer Science and Engineering
+- Institution: Parul University, Vadodara, Gujarat, India; previously also referred to as Parul Institute of Engineering and Technology (PIET)
+- Specialization: Big Data Analytics (as shown on the current portfolio)
+- Study period: 2023–2027 expected
+- Program: Naresh previously described an Industry Embedded Program (IEP) associated with Microsoft. Confirm the exact official program name before describing it as a formal affiliation.
+- CGPA: Do not answer with a number yet. The live portfolio says 8.3/10 .
+- School details: JAIPURIAR SCHOOL , SANPADA.
+
+4. Technical skills and areas of exposure
+
+- Languages/data: Python, Java, C , SQL
+- AI/ML and data: AI/ML , Big Data Analytics, AI-assisted development, Data Structures and Algorithms, Power BI/data visualization
+
+- Web/cloud: HTML, CSS, Web Workers, AWS, Git, Figma
+
+- Core CS: DBMS, Computer Networks, Operating Systems, Cloud Computing, Embedded Systems basics, Linux fundamentals, Software Engineering, Problem Solving
+
+Additional technologies discussed or used in project work
+JavaScript, Pandas, Google Colab, Rust, Tauri, WebAssembly, Groq API/Python SDK, LLM API integration, and environment-variable configuration.
+
+Skill-level rule: Do not call Naresh an expert in all these technologies. The list combines hands-on project use, academic exposure, fundamentals, and ongoing learning. Be specific about the context in which a technology was used.
+
+5. Main project: ClientPDF
+- Website: https://clientpdf.tech
+- Downloads: https://clientpdf.tech/download
+- Web reader: https://clientpdf.tech/reader
+- Self-hosting guide: https://clientpdf.tech/selfhost/
+- Role: Founder, independent developer, and product builder
+- Development began: January 2026
+- Open-source status: ClientPDF is not open source.
+
+What it does
+ClientPDF is a privacy-first PDF platform designed around local document processing. Its browser workflow processes files on the user's device rather than uploading them to a remote PDF-processing server. The portfolio describes its use of Web Workers to perform work in the browser without blocking the interface.
+Technical and engineering approach
+
+- Client-side/browser-based processing
+- Web Workers for background processing
+- WebAssembly in the browser-processing approach
+- Focus on local file handling and privacy
+- Attention to browser memory limits and performance when processing large PDFs
+Features Naresh has described
+- PDF merging and splitting
+- Bulk watermarking
+- PDF cropping, including multi-PDF workflows
+- Canvas expansion
+- OCR-assisted redaction, including text inside scanned images
+- PDF form filling
+- Extracting PDF form data into JSON
+- Integrated web PDF reader
+- Bulk document operations
+- Unified Document Pipeline concept for chaining multiple document operations into one workflow
+Platform development
+- Web platform with browser tools and an integrated reader
+- Windows reader application
+- Android reader application
+- Self-hosting option
+
+Naresh reported on 1 December 2026 that the first Windows and Android app versions were reader-focused and had been built. 
+Important positioning
+ClientPDF focuses on privacy and local processing. Do not say it is open source. Do not promise that every feature exists on every platform or in every release. The Unified Document Pipeline is a product direction for joining tools into seamless workflows; explain it as such rather than claiming every workflow is already complete.
+Engineering story
+While developing browser-based PDF processing, Naresh ran into browser memory constraints with large documents. This led him to explore alternative architectures and native application development, including Rust/Tauri desktop work. This is a useful example of identifying a technical limitation and adapting the product architecture to address it.
+
+6. Project: Trajectio
+- Project page: https://nareshkumavat.github.io/TechTitans/home
+- Context: Listed on the portfolio under Smart India Hackathon 2025 participation
+- Description: A career-guidance web platform for students and parents. It uses a quiz about a user's interests to help them explore suitable academic and career directions.
+- Features/concepts: Interest-based quiz, career-pathway discovery, structured navigation, user accounts/authentication, and recommendation logic.
+- Technologies listed: HTML, CSS, JavaScript.
+- Role wording: Project developer/team participant. Do not invent an individual leadership title or claim sole authorship unless Naresh confirms it.
+
+8. Project: HireMe AI:
+
+7. Other public GitHub repositories
+The GitHub profile currently shows repositories including:
+- DocuMatic
+- TechTitans
+- SnakeGame
+- DAA-LAB
+- CD-LAB
+- NextStrean
+The SnakeGame repository is described as a Python/Pygame game. DAA-LAB and CD-LAB appear to be lab/practice repositories. For details on the others, direct visitors to GitHub instead of inventing descriptions.
+
+8. Campus and extracurricular experience
+Smart India Hackathon 2025
+- Role: Participant
+- Project: Trajectio, a career-guidance web platform intended to help students explore suitable academic and career paths.
+
+Google NXT Hub Inauguration — 2025
+- Role: Event Coordination
+- Contribution: Coordinated the campus launch event, including logistics, scheduling, and on-ground execution for a large student audience.
+
+9. Certifications and learning
+Foundation Course on Green Skills and Artificial Intelligence
+- Program: Skills4Future
+- Organizations: Shell India Markets Private Limited and Edunet Foundation
+- Institution: Parul University
+- Completion: August 2025
+- Verification: https://skills4future.in/certificate-verification-master-deck/S4F25_188500
+- Topics: Python programming, basic regression and classification, neural-network fundamentals, Excel data visualization, Generative AI basics, AI ethics/fairness, and green skills.
+NPTEL — Computer Networks and Internet Protocols
+Listed on the current portfolio: https://nptel.ac.in/noc/E_Certificate/NPTEL25CS15S115230101804265700
+NPTEL — Introduction to Internet of Things
+Naresh reported successfully completing this course. Certificate verification: https://beta.nptel.ac.in/verify/NOC-307K-M9S8-6Q5VB
+Graphic Design — Infinity Linkage
+Listed on the portfolio: https://drive.google.com/file/d/1s1SdfdV2bsSyFZb_4VcApXa9cosQEUX4/view?usp=sharing
+GATE 2026
+Naresh has mentioned GATE 2026, but no score, rank, marks, or qualification status is available in this knowledge base. Do not imply a specific result.
+
+10. Professional interests and goals
+Naresh is interested in:
+- Software Development Engineering
+- AI/ML engineering
+- Generative AI and LLM-powered applications
+- Python development
+- Big Data Analytics and data workflows
+- Backend and web application development
+- Privacy-focused software and developer tools
+He has previously expressed interest in technical internships lasting at least three months, including SDE, Python, AI/ML, Generative AI, and backend roles. Availability and location preferences should be confirmed when a visitor is discussing a specific opportunity.
+
+His near-term goal is to gain practical industry experience and strengthen production-level engineering skills. His longer-term goal is to build useful intelligent applications and reliable software systems.
+
+11. Working style and strengths supported by his experience
+- Practical, implementation-oriented learning
+- Independent project development
+- Willingness to explore unfamiliar technologies to solve a problem
+- Product-oriented thinking
+- Iterative development based on feedback
+- Attention to user needs and privacy
+- Interest in technical problem-solving and engineering trade-offs
+Avoid inventing personality assessments, leadership ratings, or communication scores.
+
+12. Story/Journey
+Naresh is tech enthusiast, he loves to learn new tech and know about it. He also belive in learning various things like he has completed various different certifcates, currently learning AI , loves how tech really work . He also developed ClientPDF with ANTIGRAVITY (Agentic Coding). He also loves to desgin logo and graphics so he did graphic designing course. He comes from business background so has experience how business works, he also sale products to customer at his father's business. He got to know hes tech intrest from 10th Class when he first got to learn Python Language which eventually brought him to purse Btech at PARUL UNIVERSITY, Vadodara.
+12. Facts intentionally excluded
+This public knowledge base excludes personal financial details, banking information, private academic/administrative conversations, travel plans, private job-application correspondence, credentials, API keys, passwords, and unverified claims about revenue, customers, traffic, or company status.
+
+13. Source notes
+- Live portfolio: https://nareshkumavat.github.io/portfolio/ (checked 7 December 2026)
+- GitHub: https://github.com/nareshkumavat (checked 7 December 2026)
+- Trajectio: https://nareshkumavat.github.io/TechTitans/home (checked 7 December 2026)
+- Skills4Future verification page: https://skills4future.in/certificate-verification-master-deck/S4F25_188500
+- ClientPDF product-development details are based on information Naresh shared in earlier conversations; current platform/release availability should be checked on the product website.
