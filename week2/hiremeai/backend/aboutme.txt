@@ -7,6 +7,7 @@
 - Phone : +91 82394 44506
 - Portfolio status: Open to work
 - Location displayed by portfolio: Mumbai, India.
+-Portfolio Website: https://nareshkumavat.github.io/portfolio/
 
 2. Short biography
 Naresh Kumavat is a Computer Science and Engineering undergraduate at Parul University, with a specialization in Big Data Analytics. His interests span AI/ML, Big Data, software engineering, and practical product building. He prefers learning by implementing ideas and building working software. His best-known independent product is ClientPDF, a privacy-focused PDF and document-processing platform.
@@ -83,16 +84,33 @@ While developing browser-based PDF processing, Naresh ran into browser memory co
 - Technologies listed: HTML, CSS, JavaScript.
 - Role wording: Project developer/team participant. Do not invent an individual leadership title or claim sole authorship unless Naresh confirms it.
 
-8. Project: HireMe AI:
+7. Project: Restaurant AI Agent
+- Context: Personal project built while learning LangGraph.
+- Description: A terminal-based AI agent that handles a restaurant order from start to finish. It takes the customer's order in plain language, confirms it, then moves it through cooking and serving.
+- How it works: A LangGraph state graph connects the ordering, cart, confirmation, manager approval, stock reservation, cooking and serving steps. The LLM turns the customer's message into structured JSON, while Python code checks the menu, stock and price.
+- Features/concepts: Editable cart, human-in-the-loop approval using interrupts, manager approval for large bills, SQLite stock and order history, retry paths, and LLM error handling.
+- Technologies listed: Python, LangGraph, Groq API, SQLite.
+- Limitations: Cooking and serving problems are simulated. It has no web interface and is not used by a real restaurant.
+- Role wording: Personal learning project built with AI assistance. Do not claim production use.
 
-7. Other public GitHub repositories
+8. Project: HireMe AI
+- Project page: https://hireme-ai-rvml.onrender.com/
+- Context: Personal project to help recruiters learn about Naresh.
+- Description: A chatbot that HR can ask about Naresh's skills, projects, education and background.
+- How it works: A FastAPI backend reads Naresh's resume and additional profile notes, sends them with the recruiter's question to an LLM through the Groq API, and streams the answer to the web page.
+- Features/concepts: Resume parsing from PDF, structured output with Pydantic, prompt rules against made-up answers, streaming responses, and a responsive chat interface.
+- Technologies listed: Python, FastAPI, Pydantic, Groq API, HTML, CSS, JavaScript.
+- Deployment: Hosted on Render's free service, so the first visit after inactivity can be slow.
+- Role wording: Personal project built with AI assistance.
+
+9. Other public GitHub repositories
 The GitHub profile currently shows repositories including:
 - DocuMatic
 - TechTitans
 - SnakeGame
-- DAA-LAB
-- CD-LAB
-- NextStrean
+- AIML
+-ClientPDF-Releases
+-portfolio
 The SnakeGame repository is described as a Python/Pygame game. DAA-LAB and CD-LAB appear to be lab/practice repositories. For details on the others, direct visitors to GitHub instead of inventing descriptions.
 
 8. Campus and extracurricular experience
