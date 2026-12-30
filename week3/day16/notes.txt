@@ -1,0 +1,23 @@
+I. RAG Overview and Why Chunking Matters (0:00:00-0:04:46)
+RAG Workflow: Knowledge bases are converted into embeddings (vectors/arrays), user queries are embedded, and cosine similarity retrieves top matches for the LLM.
+
+Real-World Complexity: Unlike simple 6-line toy examples, real documents (such as a 300-page novel or large code files) require structured splitting before embedding.
+
+Chunking: Dividing a large knowledge base into smaller pieces (chunks) so each piece can be embedded effectively.
+
+II. Core Chunking Strategies and Trade-Offs (0:04:47-0:23:38)
+Fixed-Size Chunking: Splits text strictly by a set length (words or characters), risking broken sentences, lost meaning, too small chunks lacking context, or too big chunks mixing unrelated topics.
+
+Paragraph-Based Chunking: Splits along paragraph boundaries to preserve local meaning, but struggles when paragraphs vary wildly in length (e.g., short vs. massive blocks).
+Recursive Character Splitting: Uses a prioritized list of separators (such as paragraphs, periods, commas, or code constructs) to split oversized chunks and adds chunk overlap to retain context across boundaries.
+
+Semantic Chunking: Groups text based on shifts in meaning or topic rather than fixed sizes or punctuation alone.
+
+Use-Case Driven Choice: There is no single universal strategy; chunking should match the data type and query needs, with accuracy measured via RAG evaluation.
+
+III. Hands-On Python Demo with LangChain Splitters (0:23:39-0:28:53)
+CharacterTextSplitter: Used in Colab for fixed-size splitting (e.g., chunk_size=100, chunk_overlap=0, cutting mid-word) and paragraph splitting using double newlines (\n\n) as a separator.
+
+RecursiveCharacterTextSplitter: Automatically falls back across separators (paragraphs, periods, commas) and applies character overlap (e.g., 20 characters) so trailing context carries into the next chunk.
+
+Experimentation and Evaluation: Custom separators (such as periods, commas, or curly braces) can be tested through trial and error, with effectiveness evaluated in upcoming RAG evaluation lesson

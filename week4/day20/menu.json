@@ -1,0 +1,156 @@
+{
+  "restaurant": {
+    "name": "Saffron & Stone Kitchen",
+    "location": "Ahmedabad, Gujarat, India",
+    "currency": "INR",
+    "tax_rate_percent": 5,
+    "service_modes": ["dine-in", "takeaway", "delivery"],
+    "policies": {
+      "jain_prep_available": true,
+      "spice_levels": ["mild", "medium", "spicy"],
+      "allergen_disclaimer": "Shared fryers and prep surfaces are used; severe allergy orders require staff confirmation."
+    }
+  },
+  "categories": [
+    {
+      "id": "starters",
+      "name": "Starters & Small Plates",
+      "items": [
+        {
+          "id": "STR-01",
+          "name": "Paneer Tikka Angara",
+          "description": "Char-grilled cottage cheese cubes marinated in smoked Kashmiri chili, hung curd, and carom seeds.",
+          "price": 320,
+          "available": true,
+          "dietary": ["vegetarian", "gluten-free"],
+          "jain_possible": true,
+          "allergens": ["dairy"],
+          "default_spice": "medium",
+          "addons": [
+            { "id": "ADD-MINT", "name": "Extra Mint Chutney", "price": 30 }
+          ]
+        },
+        {
+          "id": "STR-02",
+          "name": "Crispy Lotus Stem Honey Chili",
+          "description": "Tossed lotus root slices glazed with toasted sesame, ginger, and mild chili sauce.",
+          "price": 290,
+          "available": true,
+          "dietary": ["vegetarian", "vegan"],
+          "jain_possible": false,
+          "allergens": ["sesame", "soy"],
+          "default_spice": "mild",
+          "addons": []
+        }
+      ]
+    },
+    {
+      "id": "mains",
+      "name": "Mains",
+      "items": [
+        {
+          "id": "MAIN-01",
+          "name": "Dal Makhani Royal",
+          "description": "Slow-simmered black lentils finished with butter, cream, and roasted fenugreek.",
+          "price": 360,
+          "available": true,
+          "dietary": ["vegetarian", "gluten-free"],
+          "jain_possible": false,
+          "allergens": ["dairy"],
+          "default_spice": "mild",
+          "addons": [
+            { "id": "ADD-BUTTER", "name": "Extra White Butter", "price": 45 }
+          ]
+        },
+        {
+          "id": "MAIN-02",
+          "name": "Subz Handi (Jain Friendly)",
+          "description": "Seasonal vegetables simmered in a tomato-cashew gravy with no onion or garlic.",
+          "price": 340,
+          "available": true,
+          "dietary": ["vegetarian", "gluten-free", "jain"],
+          "jain_possible": true,
+          "allergens": ["tree_nuts", "dairy"],
+          "default_spice": "medium",
+          "addons": []
+        },
+        {
+          "id": "MAIN-03",
+          "name": "Butter Chicken Classic",
+          "description": "Tandoor-roasted chicken simmered in velvety spiced tomato gravy.",
+          "price": 450,
+          "available": true,
+          "dietary": ["non-vegetarian", "gluten-free"],
+          "jain_possible": false,
+          "allergens": ["dairy", "tree_nuts"],
+          "default_spice": "mild",
+          "addons": [
+            { "id": "ADD-CHK", "name": "Extra Chicken Pieces", "price": 140 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "breads_rice",
+      "name": "Breads & Rice",
+      "items": [
+        {
+          "id": "BR-01",
+          "name": "Garlic Butter Naan",
+          "description": "Leavened tandoor flatbread brushed with roasted garlic and melted butter.",
+          "price": 85,
+          "available": true,
+          "dietary": ["vegetarian"],
+          "jain_possible": false,
+          "allergens": ["gluten", "dairy"],
+          "default_spice": "mild",
+          "addons": []
+        },
+        {
+          "id": "BR-02",
+          "name": "Jeera Basmati Rice",
+          "description": "Steamed long-grain basmati tempered with cumin seeds and ghee.",
+          "price": 190,
+          "available": true,
+          "dietary": ["vegetarian", "vegan_option", "gluten-free"],
+          "jain_possible": true,
+          "allergens": ["dairy_if_ghee"],
+          "default_spice": "mild",
+          "addons": []
+        }
+      ]
+    },
+    {
+      "id": "beverages",
+      "name": "Drinks & Desserts",
+      "items": [
+        {
+          "id": "BEV-01",
+          "name": "Masala Chaas",
+          "description": "Spiced chilled buttermilk with roasted cumin, mint, and black salt.",
+          "price": 90,
+          "available": true,
+          "dietary": ["vegetarian", "gluten-free"],
+          "jain_possible": true,
+          "allergens": ["dairy"],
+          "default_spice": "mild",
+          "addons": []
+        },
+        {
+          "id": "DES-01",
+          "name": "Warm Gulab Jamun (2 pcs)",
+          "description": "Milk-solid dumplings soaked in cardamom-rose syrup.",
+          "price": 160,
+          "available": false,
+          "dietary": ["vegetarian"],
+          "jain_possible": true,
+          "allergens": ["dairy", "gluten"],
+          "default_spice": "mild",
+          "addons": [
+            { "id": "ADD-ICE", "name": "Vanilla Ice Cream Scoop", "price": 75 }
+          ]
+        }
+      ]
+    }
+  ]
+}

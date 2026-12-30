@@ -1,0 +1,146 @@
+RESTAURANT PROFILE
+Name: Saffron & Stone Pure Veg Kitchen
+Location: Ahmedabad, Gujarat, India
+Diet Policy: 100% Pure Vegetarian Kitchen (No meat, fish, or egg on premises)
+Currency: INR
+GST: 5%
+Service Modes: Dine-in, Takeaway, Delivery
+Spice Options: Mild, Medium, Spicy
+Jain Policy: Items marked [Jain Available] can be prepared without onion, garlic, or root vegetables.
+Allergen Note: Shared fryers and prep surfaces are used; severe allergy orders require staff confirmation.
+
+==================================================
+CATEGORY: STARTERS & SMALL PLATES
+==================================================
+
+[STR-01] Paneer Tikka Angara — ₹320
+Status: Available
+Tags: Pure Veg | Gluten-Free | Jain Available
+Allergens: Dairy
+Default Spice: Medium
+Description: Char-grilled cottage cheese cubes marinated in smoked Kashmiri chili, hung curd, and carom seeds.
+Add-ons: Extra Mint Chutney (+₹30) [ADD-MINT]
+
+[STR-02] Crispy Lotus Stem Honey Chili — ₹290
+Status: Available
+Tags: Pure Veg | Vegan | No Jain
+Allergens: Sesame, Soy
+Default Spice: Mild
+Description: Crisp lotus root slices glazed with toasted sesame, ginger, and mild chili sauce.
+Add-ons: None
+
+[STR-03] Hara Bhara Kebab (6 pcs) — ₹270
+Status: Available
+Tags: Pure Veg | Jain Available
+Allergens: Dairy, Gluten (breadcrumb binding)
+Default Spice: Mild
+Description: Pan-seared spinach, green pea, and cottage cheese patties spiced with roasted cumin and cardamom.
+Add-ons: Extra Mint Chutney (+₹30) [ADD-MINT]
+
+==================================================
+CATEGORY: MAINS
+==================================================
+
+[MAIN-01] Dal Makhani Royal — ₹360
+Status: Available
+Tags: Pure Veg | Gluten-Free | No Jain
+Allergens: Dairy
+Default Spice: Mild
+Description: Slow-simmered black lentils finished with white butter, fresh cream, and roasted fenugreek.
+Add-ons: Extra White Butter (+₹45) [ADD-BUTTER]
+
+[MAIN-02] Subz Handi (Jain Special) — ₹340
+Status: Available
+Tags: Pure Veg | Gluten-Free | Jain Default
+Allergens: Dairy, Tree Nuts (cashew)
+Default Spice: Medium
+Description: Seasonal vegetables simmered in a rich tomato-cashew gravy cooked completely without onion or garlic.
+Add-ons: None
+
+[MAIN-03] Paneer Lababdar — ₹380
+Status: Available
+Tags: Pure Veg | Gluten-Free | Jain Available
+Allergens: Dairy, Tree Nuts (cashew)
+Default Spice: Medium
+Description: Cottage cheese cubes in a velvety tomato, melon-seed, and cashew gravy topped with grated paneer.
+Add-ons: Extra Paneer (+₹80) [ADD-PAN]
+
+[MAIN-04] Malai Kofta — ₹370
+Status: Available
+Tags: Pure Veg | Jain Available
+Allergens: Dairy, Gluten, Tree Nuts (cashew, almond)
+Default Spice: Mild
+Description: Soft paneer and dry-fruit dumplings served in a mildly sweet, creamy saffron-cashew sauce.
+Add-ons: None
+
+==================================================
+CATEGORY: BREADS & RICE
+==================================================
+
+[BR-01] Garlic Butter Naan — ₹85
+Status: Available
+Tags: Pure Veg | No Jain
+Allergens: Gluten, Dairy
+Default Spice: Mild
+Description: Leavened tandoor flatbread brushed with roasted garlic and melted butter.
+Add-ons: None
+
+[BR-02] Butter Tandoori Roti — ₹45
+Status: Available
+Tags: Pure Veg | Vegan Option (skip butter) | Jain Available
+Allergens: Gluten, Dairy
+Default Spice: Mild
+Description: Whole-wheat flatbread baked in a clay tandoor and finished with butter.
+Add-ons: None
+
+[BR-03] Jeera Basmati Rice — ₹190
+Status: Available
+Tags: Pure Veg | Vegan Option (oil instead of ghee) | Gluten-Free | Jain Available
+Allergens: Dairy (ghee)
+Default Spice: Mild
+Description: Steamed long-grain basmati rice tempered with roasted cumin seeds.
+Add-ons: None
+
+[BR-04] Subz Dum Biryani — ₹330
+Status: Available
+Tags: Pure Veg | Gluten-Free | Jain Available
+Allergens: Dairy, Tree Nuts (cashew, almond)
+Default Spice: Medium
+Description: Fragrant basmati rice slow-cooked on dum with saffron, mint, and spiced vegetables; served with boondi raita.
+Add-ons: Extra Raita (+₹40) [ADD-RAIT]
+
+==================================================
+CATEGORY: DRINKS & DESSERTS
+==================================================
+
+[BEV-01] Masala Chaas — ₹90
+Status: Available
+Tags: Pure Veg | Gluten-Free | Jain Available
+Allergens: Dairy
+Default Spice: Mild
+Description: Chilled spiced buttermilk blended with roasted cumin, fresh mint, and black salt.
+Add-ons: None
+
+[BEV-02] Kesar Mango Lassi — ₹150
+Status: Available
+Tags: Pure Veg | Gluten-Free | Jain Available
+Allergens: Dairy, Tree Nuts (pistachio garnish)
+Default Spice: Mild
+Description: Thick churned yogurt smoothie blended with Alphonso mango pulp and saffron strands.
+Add-ons: None
+
+[DES-01] Warm Gulab Jamun (2 pcs) — ₹160
+Status: Out of Stock
+Tags: Pure Veg | Jain Available
+Allergens: Dairy, Gluten
+Default Spice: Mild
+Description: Milk-solid dumplings soaked in warm cardamom-rose sugar syrup.
+Add-ons: Vanilla Ice Cream Scoop (+₹75) [ADD-ICE]
+
+[DES-02] Shahi Tukda — ₹210
+Status: Available
+Tags: Pure Veg | Jain Available
+Allergens: Dairy, Gluten, Tree Nuts (almond, pistachio)
+Default Spice: Mild
+Description: Ghee-toasted brioche soaked in saffron-cardamom rabri and topped with slivered nuts.
+Add-ons: None

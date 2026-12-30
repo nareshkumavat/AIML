@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chat with Naresh Kumavat's portfolio assistant.">
+    <title>Naresh AI | Portfolio Assistant</title>
+
+    <!-- Styles are kept in a separate CSS file. -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- defer waits until HTML is parsed before running JavaScript. -->
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar" aria-label="Main sidebar">
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">✦</div>
+                <span>Naresh AI</span>
+            </div>
+
+            <button class="new-chat-button" id="newChatBtn" type="button">
+                <span aria-hidden="true">＋</span>
+                New chat
+            </button>
+
+            <p class="sidebar-label">PORTFOLIO ASSISTANT</p>
+            <p class="sidebar-description">
+                Ask about Naresh's projects, technical skills, education,
+                and professional experience.
+            </p>
+
+            <div class="sidebar-footer">
+                <span class="sidebar-footer-dot" aria-hidden="true"></span>
+                Powered by FastAPI and Groq
+            </div>
+        </aside>
+
+        <!-- Main chat area -->
+        <main class="main-panel">
+            <header class="topbar">
+                <div class="topbar-title">Portfolio Assistant</div>
+                <div class="connection-status" id="connectionStatus" role="status" aria-live="polite">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span id="statusText">Connecting...</span>
+                </div>
+            </header>
+
+            <!-- JavaScript adds messages to this element. -->
+            <section class="chat-container" id="chatContainer" aria-live="polite" aria-label="Chat messages">
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-icon" aria-hidden="true">✦</div>
+                    <h1>How can I help you?</h1>
+                    <p>I'm Naresh's portfolio assistant. Ask me anything about his profile.</p>
+
+                    <div class="suggestions" aria-label="Suggested questions">
+                        <button class="suggestion-card" type="button"
+                            data-question="Tell me about Naresh Kumavat.">
+                            <strong>About Naresh</strong>
+                            <span>Education and background</span>
+                        </button>
+
+                        <button class="suggestion-card" type="button"
+                            data-question="Explain the ClientPDF project.">
+                            <strong>ClientPDF</strong>
+                            <span>Projects and development</span>
+                        </button>
+
+                        <button class="suggestion-card" type="button"
+                            data-question="What are Naresh's technical skills?">
+                            <strong>Technical skills</strong>
+                            <span>Programming and technologies</span>
+                        </button>
+
+                        <button class="suggestion-card" type="button"
+                            data-question="Tell me about Naresh's experience and career goals.">
+                            <strong>Experience</strong>
+                            <span>Professional background</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Message composer -->
+            <footer class="composer-area">
+                <form class="composer" id="chatForm">
+                    <label class="visually-hidden" for="messageInput">Write a message</label>
+                    <textarea
+                        id="messageInput"
+                        name="message"
+                        rows="1"
+                        maxlength="4000"
+                        placeholder="Message Naresh AI..."
+                        autocomplete="off"
+                    ></textarea>
+
+                    <button class="send-button" id="sendBtn" type="submit" aria-label="Send message">
+                        <span aria-hidden="true">↑</span>
+                    </button>
+                </form>
+                <p class="footer-note">AI can make mistakes. Verify important information.</p>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>
